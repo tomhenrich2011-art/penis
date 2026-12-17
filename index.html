@@ -1,0 +1,1345 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FC27 Central – Dein unabhängiges Gaming-Magazin mit Gameplay-Guides, Ultimate Team Tipps, Taktiken und Karrieremodus-Analysen.">
+<meta name="theme-color" content="#090c0b">
+<title>FC27 CENTRAL — Alles über FC 27</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #090c0b;
+  --surface: #111715;
+  --surface2: #171f1b;
+  --green: #b7ff42;
+  --green2: #8edc27;
+  --white: #f5f7f3;
+  --muted: #929b94;
+  --border: rgba(255,255,255,.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: var(--green);
+  color: #080b08;
+}
+
+/* NAVIGATION */
+
+header {
+  height: 76px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(9,12,11,.94);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  max-width: 1280px;
+  height: 100%;
+  margin: auto;
+  padding: 0 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--green);
+}
+
+.nav-links {
+  display: flex;
+  gap: 29px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 12px;
+  font-weight: 700;
+  color: #c4cbc5;
+  transition: .2s;
+}
+
+.nav-links a:hover {
+  color: var(--green);
+}
+
+.nav-tag {
+  padding: 9px 15px;
+  background: var(--green);
+  color: #080b08;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  border-radius: 3px;
+}
+
+.menu-btn {
+  display: none;
+  color: white;
+  border: none;
+  background: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 610px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #090c0b 0%, rgba(9,12,11,.95) 24%, rgba(9,12,11,.45) 75%, rgba(9,12,11,.3)),
+    linear-gradient(0deg, #090c0b 0%, transparent 35%),
+    url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2000&q=85') center 45%/cover;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -120px;
+  top: 40px;
+  width: 430px;
+  height: 430px;
+  border: 1px solid rgba(183,255,66,.17);
+  border-radius: 50%;
+  box-shadow: 0 0 0 65px rgba(183,255,66,.025),
+              0 0 0 130px rgba(183,255,66,.018);
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 1280px;
+  padding: 75px 25px 100px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 23px;
+  height: 2px;
+  background: var(--green);
+}
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(70px, 10vw, 125px);
+  line-height: .87;
+  font-weight: 900;
+  letter-spacing: -3px;
+  text-transform: uppercase;
+  margin: 28px 0;
+  max-width: 780px;
+}
+
+.hero h1 span {
+  color: var(--green);
+  display: block;
+}
+
+.hero p {
+  max-width: 520px;
+  color: #c0c8c0;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 13px;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 15px 23px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: .25s;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #080b08;
+}
+
+.btn-primary:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255,255,255,.3);
+  color: white;
+}
+
+.btn-outline:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* TICKER */
+
+.ticker {
+  background: var(--green);
+  color: #080b08;
+  overflow: hidden;
+  padding: 13px 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.ticker-inner {
+  display: inline-block;
+  animation: ticker 28s linear infinite;
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+/* GENERAL */
+
+.container {
+  max-width: 1280px;
+  padding: 0 25px;
+  margin: auto;
+}
+
+section {
+  padding: 100px 0;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 38px;
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(38px, 5vw, 57px);
+  line-height: 1;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+.section-title span {
+  color: var(--green);
+}
+
+.section-desc {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 400px;
+}
+
+/* FEATURE CARDS */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feature-card {
+  position: relative;
+  min-height: 330px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: .3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(183,255,66,.5);
+}
+
+.feature-card img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  display: block;
+  filter: brightness(.8);
+  transition: .5s;
+}
+
+.feature-card:hover img {
+  transform: scale(1.04);
+  filter: brightness(1);
+}
+
+.card-content {
+  padding: 22px;
+}
+
+.card-label {
+  color: var(--green);
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.card-content h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 27px;
+  margin: 9px 0;
+  text-transform: uppercase;
+}
+
+.card-content p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* GAMEPLAY */
+
+.gameplay-section {
+  background: #0e1310;
+}
+
+.gameplay-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.gameplay-image {
+  min-height: 470px;
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+}
+
+.gameplay-image img {
+  width: 100%;
+  height: 470px;
+  object-fit: cover;
+  filter: brightness(.75);
+}
+
+.image-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  padding: 18px;
+  background: rgba(9,12,11,.85);
+  border-left: 3px solid var(--green);
+}
+
+.image-caption strong {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  text-transform: uppercase;
+}
+
+.image-caption span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.mechanic-list {
+  margin-top: 25px;
+}
+
+.mechanic {
+  padding: 19px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.mechanic h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.mechanic p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.number {
+  color: var(--green);
+  margin-right: 10px;
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+/* ENDE TEIL 1 */
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#home" class="logo">FC27<span>CENTRAL.</span></a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">STARTSEITE</a>
+      <a href="#gameplay">GAMEPLAY</a>
+      <a href="#modes">SPIELMODI</a>
+      <a href="#tactics">TAKTIKEN</a>
+      <a href="#guides">GUIDES</a>
+    </div>
+
+    <a href="#gameplay" class="nav-tag">FC 27 INSIDE</a>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">THE FOOTBALL EXPERIENCE</div>
+
+    <h1>
+      THE NEXT
+      <span>LEVEL.</span>
+      FC 27
+    </h1>
+
+    <p>
+      Mehr Kontrolle. Intelligentere Spielzüge. Neue Möglichkeiten.
+      Entdecke die wichtigsten Mechaniken, Spielmodi und Strategien
+      rund um EA SPORTS FC 27.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#gameplay" class="btn btn-primary">
+        GAMEPLAY ENTDECKEN ↗
+      </a>
+
+      <a href="#modes" class="btn btn-outline">
+        SPIELMODI ANSEHEN
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    FC27 CENTRAL ✦ GAMEPLAY ✦ ULTIMATE TEAM ✦ KARRIEREMODUS ✦
+    TAKTIKEN ✦ THE GROUNDS ✦ GAMEPLAY ✦ ULTIMATE TEAM ✦
+    KARRIEREMODUS ✦ TAKTIKEN ✦ THE GROUNDS ✦
+  </div>
+</div>
+
+<section id="highlights">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">WHAT'S NEW</div>
+        <h2 class="section-title">DIE WICHTIGSTEN <span>FEATURES.</span></h2>
+      </div>
+
+      <p class="section-desc">
+        Die zentralen Gameplay-Veränderungen und Neuerungen
+        der aktuellen Fußballsimulation.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+
+      <article class="feature-card reveal">
+        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80" alt="Fußballspieler auf einem Spielfeld">
+        <div class="card-content">
+          <div class="card-label">GAMEPLAY</div>
+          <h3>MEHR KONTROLLE</h3>
+          <p>
+            Manuelle Entscheidungen werden wichtiger.
+            Positionierung, Timing und präzise Eingaben
+            spielen eine größere Rolle.
+          </p>
+        </div>
+      </article>
+
+      <article class="feature-card reveal">
+        <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80" alt="Fußballstadion">
+        <div class="card-content">
+          <div class="card-label">ATMOSPHÄRE</div>
+          <h3>THE GROUNDS</h3>
+          <p>
+            Ein neuer sozialer Fußball-Spielplatz verbindet
+            Straßenfußball, kleine Matches und gemeinsames
+            Spielen in Clubs.
+          </p>
+        </div>
+      </article>
+
+      <article class="feature-card reveal">
+        <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=80" alt="Fußballspiel">
+        <div class="card-content">
+          <div class="card-label">TAKTIK</div>
+          <h3>INTELLIGENTERE LÄUFE</h3>
+          <p>
+            Verbesserte Raumwahrnehmung sorgt für
+            intelligentere Bewegungen und mehr
+            Möglichkeiten im Angriff.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- GAMEPLAY -->
+
+<section class="gameplay-section" id="gameplay">
+
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">MASTER THE GAME</div>
+        <h2 class="section-title">GAMEPLAY <span>ANALYSE.</span></h2>
+      </div>
+    </div>
+
+    <div class="gameplay-grid">
+
+      <div class="gameplay-image reveal">
+
+        <img
+          src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1100&q=85"
+          alt="Fußball auf einem modernen Spielfeld"
+        >
+
+        <div class="image-caption">
+          <strong>READ THE GAME.</strong>
+          <span>Verstehe die Mechaniken hinter jedem Spielzug.</span>
+        </div>
+
+      </div>
+
+      <div class="reveal">
+
+        <div class="eyebrow">CORE MECHANICS</div>
+
+        <h2 class="section-title">
+          WAS MACHT DEN <span>UNTERSCHIED?</span>
+        </h2>
+
+        <div class="mechanic-list">
+
+          <div class="mechanic">
+            <h3><span class="number">01</span> Off-Balance Dribbling</h3>
+            <p>
+              Spieler mit passenden Attributen können nach
+              Körperkontakt das Gleichgewicht teilweise behalten.
+              Ihr könnt während bestimmter Stolperanimationen
+              weiterhin die Bewegungsrichtung beeinflussen.
+            </p>
+          </div>
+
+          <div class="mechanic">
+            <h3><span class="number">02</span> Manuelles Verteidigen</h3>
+            <p>
+              Die KI-Abwehr übernimmt weniger automatische
+              Zweikämpfe. Aktives Wechseln, gutes Stellungsspiel,
+              Jockey-Bewegungen und richtiges Timing sind wichtiger.
+            </p>
+          </div>
+
+          <div class="mechanic">
+            <h3><span class="number">03</span> Offensive Raumwahrnehmung</h3>
+            <p>
+              Angreifer erkennen freie Räume besser und nutzen
+              intelligentere Kurvenläufe. Dadurch entstehen
+              zusätzliche Passwege und bessere Angriffssituationen.
+            </p>
+          </div>
+
+          <div class="mechanic">
+            <h3><span class="number">04</span> Überarbeitete Steilpässe</h3>
+            <p>
+              Die Zielrichtung wird stärker durch eure Eingaben
+              bestimmt. Präzision und Einschätzung der Situation
+              sind entscheidend, um Mitspieler zu erreichen.
+            </p>
+          </div>
+
+          <div class="mechanic">
+            <h3><span class="number">05</span> Neue Eckballmechaniken</h3>
+            <p>
+              Bei Standardsituationen gibt es mehr Möglichkeiten,
+              die eigenen Spieler vor dem Ballkontakt zu bewegen
+              und die Positionierung im Strafraum zu beeinflussen.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- MODES -->
+
+<section id="modes">
+
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">CHOOSE YOUR EXPERIENCE</div>
+        <h2 class="section-title">DIE <span>SPIELMODI.</span></h2>
+      </div>
+
+      <p class="section-desc">
+        Ob Mannschaft aufbauen, eine Karriere starten
+        oder gemeinsam mit Freunden spielen.
+      </p>
+    </div>
+
+    <div class="modes-grid">
+
+      <article class="mode-card reveal">
+
+        <img
+          src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1000&q=85"
+          alt="Fußballspieler im Wettkampf"
+        >
+
+        <div class="mode-body">
+
+          <div class="card-label">01 / ULTIMATE TEAM</div>
+
+          <h3>BUILD YOUR DREAM.</h3>
+
+          <p>
+            Ultimate Team dreht sich darum, ein eigenes Team
+            zusammenzustellen, Spieler zu verbessern und
+            sich in verschiedenen Wettbewerben zu messen.
+          </p>
+
+          <ul>
+            <li>Squad Building Challenges</li>
+            <li>Spielerkarten und Chemistry</li>
+            <li>Spieler-Evolutions</li>
+            <li>FUT Gallery und neue Sammelkonzepte</li>
+            <li>Single-Player Live Events</li>
+          </ul>
+
+        </div>
+      </article>
+
+      <article class="mode-card reveal">
+
+        <img
+          src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1000&q=85"
+          alt="Fußballtrainer und Mannschaft"
+        >
+
+        <div class="mode-body">
+
+          <div class="card-label">02 / MANAGER CAREER</div>
+
+          <h3>CREATE A LEGACY.</h3>
+
+          <p>
+            Übernimm einen Verein und entwickle ihn über mehrere
+            Saisons. Transfers, Taktiken und die Entwicklung
+            junger Spieler entscheiden über den Erfolg.
+          </p>
+
+          <ul>
+            <li>Überarbeiteter Transfermarkt</li>
+            <li>Aktive Vereinsgebote</li>
+            <li>Leistungs- und Rückkaufklauseln</li>
+            <li>Dynamische Spielerbewertungen</li>
+            <li>Manager Live Creator Challenges</li>
+          </ul>
+
+        </div>
+      </article>
+
+      <article class="mode-card reveal">
+
+        <img
+          src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1000&q=85"
+          alt="Fußballstadion bei einem Spiel"
+        >
+
+        <div class="mode-body">
+
+          <div class="card-label">03 / CLUBS & THE GROUNDS</div>
+
+          <h3>PLAY TOGETHER.</h3>
+
+          <p>
+            Spiele mit Freunden und arbeite gemeinsam an
+            deinem Fußballer. The Grounds bietet eine
+            zusätzliche soziale Fußballerfahrung.
+          </p>
+
+          <ul>
+            <li>Gemeinsame Fußballerlebnisse</li>
+            <li>1-gegen-1-Matches</li>
+            <li>Kickabouts</li>
+            <li>Eigene Clubs</li>
+            <li>Individuelle Entwicklung</li>
+          </ul>
+
+        </div>
+      </article>
+
+      <article class="mode-card reveal">
+
+        <img
+          src="https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=1000&q=85"
+          alt="Fußballspieler beim Training"
+        >
+
+        <div class="mode-body">
+
+          <div class="card-label">04 / GAMEPLAY</div>
+
+          <h3>MASTER THE PITCH.</h3>
+
+          <p>
+            Entdecke die verschiedenen Möglichkeiten,
+            dein Spiel zu verbessern und deine
+            eigenen Fußballstrategien umzusetzen.
+          </p>
+
+          <ul>
+            <li>Offensives Positionsspiel</li>
+            <li>Manuelle Defensivaktionen</li>
+            <li>Passkombinationen</li>
+            <li>Dribbling und Ballkontrolle</li>
+            <li>Standardsituationen</li>
+          </ul>
+
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- TACTICS -->
+
+<section class="tactics-section" id="tactics">
+
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">PLAY SMARTER</div>
+        <h2 class="section-title">TIPPS & <span>STRATEGIEN.</span></h2>
+      </div>
+
+      <p class="section-desc">
+        Kleine Entscheidungen können den Unterschied
+        zwischen Ballverlust und erfolgreichem Angriff machen.
+      </p>
+    </div>
+
+    <div class="tactics-grid">
+
+      <article class="tactic reveal">
+        <div class="tactic-number">01</div>
+        <h3>Geduldig aufbauen</h3>
+        <p>
+          Spiele nicht jeden Ball sofort nach vorne.
+          Nutze kurze Pässe, um die gegnerische Formation
+          zu bewegen und neue Räume zu öffnen.
+        </p>
+      </article>
+
+      <article class="tactic reveal">
+        <div class="tactic-number">02</div>
+        <h3>Räume erkennen</h3>
+        <p>
+          Beobachte die Positionierung deiner Mitspieler.
+          Ein guter Pass in den freien Raum kann
+          effektiver sein als ein riskanter Dribblingversuch.
+        </p>
+      </article>
+
+      <article class="tactic reveal">
+        <div class="tactic-number">03</div>
+        <h3>Defensiv ruhig bleiben</h3>
+        <p>
+          Ziehe deine Verteidiger nicht unnötig aus der
+          Position. Nutze kontrolliertes Stellungsspiel
+          und wähle den richtigen Moment für einen Zweikampf.
+        </p>
+      </article>
+
+      <article class="tactic reveal">
+        <div class="tactic-number">04</div>
+        <h3>Spieler richtig einsetzen</h3>
+        <p>
+          Achte auf Attribute und Spielstile.
+          Nicht jeder Spieler eignet sich für jede
+          Position oder jede taktische Aufgabe.
+        </p>
+      </article>
+
+      <article class="tactic reveal">
+        <div class="tactic-number">05</div>
+        <h3>Abschlüsse vorbereiten</h3>
+        <p>
+          Versuche, vor dem Schuss eine gute Position
+          zu erreichen. Winkel, Druck durch Gegner
+          und Schussattribute beeinflussen den Abschluss.
+        </p>
+      </article>
+
+      <article class="tactic reveal">
+        <div class="tactic-number">06</div>
+        <h3>Aus Niederlagen lernen</h3>
+        <p>
+          Analysiere Gegentore und Ballverluste.
+          Oft liegt das Problem nicht an der Formation,
+          sondern an einzelnen Entscheidungen.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- GUIDES -->
+
+<section id="guides">
+
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">KNOW YOUR GAME</div>
+        <h2 class="section-title">GAMEPLAY <span>GUIDES.</span></h2>
+      </div>
+    </div>
+
+    <div class="reveal">
+
+      <div class="guide-item">
+        <button class="guide-question">
+          Wie funktioniert manuelles Verteidigen?
+          <span>+</span>
+        </button>
+        <div class="guide-answer">
+          <p>
+            Beim manuellen Verteidigen übernimmst du bewusst
+            die Kontrolle über deinen Verteidiger. Achte auf
+            den Abstand zum Gegner, sichere gefährliche Passwege
+            und gehe erst dann aktiv in den Zweikampf, wenn
+            eine gute Gelegenheit entsteht. In FC 27 ist das
+            besonders wichtig, weil die KI weniger automatische
+            Zweikämpfe übernimmt.
+          </p>
+        </div>
+      </div>
+
+      <div class="guide-item">
+        <button class="guide-question">
+          Was bringt die verbesserte Raumwahrnehmung?
+          <span>+</span>
+        </button>
+        <div class="guide-answer">
+          <p>
+            Die offensiven Spieler sollen freie Räume besser
+            erkennen und ihre Laufwege intelligenter anpassen.
+            Dadurch können sie beispielsweise in bestimmten
+            Situationen gebogene Laufwege nutzen, um sich
+            aus engen Bereichen zu lösen oder eine bessere
+            Anspielstation zu schaffen.
+          </p>
+        </div>
+      </div>
+
+      <div class="guide-item">
+        <button class="guide-question">
+          Wie funktionieren die neuen Flanken?
+          <span>+</span>
+        </button>
+        <div class="guide-answer">
+          <p>
+            Flanken bieten mehr Freiheit bei der Zielrichtung.
+            Die Richtung und die aufgewendete Schusskraft
+            beeinflussen stärker, wo der Ball landet.
+            Präzises Timing und eine gute Positionierung
+            des angreifenden Spielers sind deshalb besonders wichtig.
+          </p>
+        </div>
+      </div>
+
+      <div class="guide-item">
+        <button class="guide-question">
+          Was ist Off-Balance Dribbling?
+          <span>+</span>
+        </button>
+        <div class="guide-answer">
+          <p>
+            Off-Balance Dribbling ermöglicht es bestimmten
+            Spielern, nach einem Körperkontakt trotz
+            Gleichgewichtsverlust die Kontrolle über ihre
+            Bewegung teilweise zu behalten. Die Mechanik
+            belohnt Spieler mit geeigneten Attributen
+            und hilft bei engen Eins-gegen-eins-Situationen.
+          </p>
+        </div>
+      </div>
+
+      <div class="guide-item">
+        <button class="guide-question">
+          Wie verbessere ich mein Passspiel?
+          <span>+</span>
+        </button>
+        <div class="guide-answer">
+          <p>
+            Spiele bewusst und vermeide unnötige Risikopässe.
+            Achte auf die Körperausrichtung deines Spielers,
+            die Position des Gegners und die freie Passlinie.
+            Gerade bei Steilpässen ist die genaue Ausrichtung
+            deiner Eingabe entscheidend.
+          </p>
+        </div>
+      </div>
+
+      <div class="guide-item">
+        <button class="guide-question">
+          Welche Formation eignet sich für Anfänger?
+          <span>+</span>
+        </button>
+        <div class="guide-answer">
+          <p>
+            Eine Formation wie 4-2-3-1 bietet eine gute Balance
+            zwischen Angriff und Verteidigung. Zwei defensive
+            Mittelfeldspieler können die Abwehr unterstützen,
+            während die offensiven Positionen genügend
+            Möglichkeiten für Angriffe bieten. Passe die
+            Formation trotzdem an deinen eigenen Spielstil an.
+          </p>
+        </div>
+      </div>
+
+      <div class="guide-item">
+        <button class="guide-question">
+          Wie baue ich ein gutes Ultimate-Team-Team auf?
+          <span>+</span>
+        </button>
+        <div class="guide-answer">
+          <p>
+            Achte nicht ausschließlich auf die Gesamtbewertung.
+            Wichtig sind passende Positionen, Chemistry,
+            individuelle Attribute und die Aufgaben der Spieler.
+            Ein ausgeglichenes Team kann häufig besser
+            funktionieren als eine Mannschaft voller
+            hoch bewerteter Einzelspieler.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- TIP BANNER -->
+
+<section>
+  <div class="container">
+
+    <div class="tip-banner reveal">
+
+      <div class="eyebrow">YOUR GAME. YOUR RULES.</div>
+
+      <h2>
+        FOOTBALL IS MORE
+        THAN JUST <span>A GAME.</span>
+      </h2>
+
+      <p>
+        Ob Ultimate Team, Karriere oder Online-Wettbewerbe:
+        Wer die Mechaniken versteht, kann sein Spiel
+        gezielt weiterentwickeln.
+      </p>
+
+      <a href="#home" class="btn btn-primary">
+        ZURÜCK NACH OBEN ↑
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- NEWSLETTER / COMMUNITY SECTION -->
+
+<section id="community">
+
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">STAY IN THE GAME</div>
+        <h2 class="section-title">DIE FC27 <span>COMMUNITY.</span></h2>
+      </div>
+
+      <p class="section-desc">
+        Bleib informiert, entdecke neue Strategien
+        und entwickle deinen eigenen Spielstil.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+
+      <article class="feature-card reveal">
+        <img
+          src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=80"
+          alt="Fußballspiel im Stadion"
+        >
+
+        <div class="card-content">
+          <div class="card-label">LEARN</div>
+          <h3>WISSEN AUFBAUEN</h3>
+          <p>
+            Verstehe die grundlegenden Spielmechaniken
+            und entdecke neue Möglichkeiten auf dem Platz.
+          </p>
+        </div>
+      </article>
+
+      <article class="feature-card reveal">
+        <img
+          src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=900&q=80"
+          alt="Fußballtraining"
+        >
+
+        <div class="card-content">
+          <div class="card-label">IMPROVE</div>
+          <h3>BESSER WERDEN</h3>
+          <p>
+            Nutze praktische Tipps und analysiere
+            deine Spielweise, um langfristig besser zu werden.
+          </p>
+        </div>
+      </article>
+
+      <article class="feature-card reveal">
+        <img
+          src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80"
+          alt="Fußballstadion bei Nacht"
+        >
+
+        <div class="card-content">
+          <div class="card-label">EXPLORE</div>
+          <h3>NEUES ENTDECKEN</h3>
+          <p>
+            Informiere dich über Spielmodi, taktische
+            Entwicklungen und interessante Gameplay-Themen.
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-content">
+
+      <div class="footer-about">
+
+        <a href="#home" class="logo">
+          FC27<span>CENTRAL.</span>
+        </a>
+
+        <p>
+          Ein unabhängiges Fanprojekt für alle,
+          die mehr über EA SPORTS FC 27 erfahren möchten.
+          Gameplay, Guides, Spielmodi und Strategien
+          an einem Ort.
+        </p>
+
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <a href="#gameplay">Gameplay</a>
+        <a href="#modes">Spielmodi</a>
+        <a href="#tactics">Taktiken</a>
+        <a href="#guides">Guides</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Offizielle Infos</h4>
+        <a href="https://www.ea.com/games/ea-sports-fc/fc-27"
+           target="_blank" rel="noopener noreferrer">
+          EA SPORTS FC 27
+        </a>
+
+        <a href="https://www.ea.com/legal"
+           target="_blank" rel="noopener noreferrer">
+          EA Legal
+        </a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Projekt</h4>
+        <a href="#home">Über FC27 Central</a>
+        <a href="#guides">Spielwissen</a>
+        <a href="#community">Community</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      <span>© 2026 FC27 CENTRAL. UNABHÄNGIGES FANPROJEKT.</span>
+      <span>NICHT MIT ELECTRONIC ARTS VERBUNDEN.</span>
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// =====================================
+// MOBILE NAVIGATION
+// =====================================
+
+function toggleMenu() {
+
+  const menu = document.getElementById('navLinks');
+
+  menu.classList.toggle('show');
+
+}
+
+
+// =====================================
+// MOBILE MENU AUTOMATICALLY CLOSES
+// =====================================
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+
+  link.addEventListener('click', () => {
+
+    document.getElementById('navLinks')
+      .classList.remove('show');
+
+  });
+
+});
+
+
+// =====================================
+// ACCORDION GUIDES
+// =====================================
+
+document.querySelectorAll('.guide-question').forEach(button => {
+
+  button.addEventListener('click', () => {
+
+    const item = button.parentElement;
+
+    const wasActive = item.classList.contains('active');
+
+    document.querySelectorAll('.guide-item').forEach(other => {
+
+      other.classList.remove('active');
+
+      other.querySelector(
+        '.guide-question span'
+      ).textContent = '+';
+
+    });
+
+    if (!wasActive) {
+
+      item.classList.add('active');
+
+      button.querySelector('span').textContent = '−';
+
+    }
+
+  });
+
+});
+
+
+// =====================================
+// SCROLL ANIMATIONS
+// =====================================
+
+const observer = new IntersectionObserver((entries) => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add('visible');
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+}, {
+
+  threshold: 0.12
+
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+
+  observer.observe(element);
+
+});
+
+
+// =====================================
+// SMOOTH SCROLL FOR INTERNAL LINKS
+// =====================================
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+  link.addEventListener('click', function(event) {
+
+    const target = document.querySelector(
+      this.getAttribute('href')
+    );
+
+    if (target) {
+
+      event.preventDefault();
+
+      target.scrollIntoView({
+
+        behavior: 'smooth',
+
+        block: 'start'
+
+      });
+
+    }
+
+  });
+
+});
+
+
+// =====================================
+// CURRENT YEAR AUTOMATICALLY
+// =====================================
+
+const copyright = document.querySelector('.copyright span');
+
+if (copyright) {
+
+  copyright.textContent =
+    '© ' + new Date().getFullYear() +
+    ' FC27 CENTRAL. UNABHÄNGIGES FANPROJEKT.';
+
+}
+
+
+// =====================================
+// END OF JAVASCRIPT
+// =====================================
+
+</script>
+
+</body>
+</html>
+
